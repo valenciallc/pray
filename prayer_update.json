@@ -1,17 +1,17 @@
 {
-  "version": 34,
+  "version": 35,
   "index": "index.html",
-  "sha256": "0b09ab95ca30abcbe25d01972da420ce36b0026156b784c28b69b1bc999d2c8b",
+  "sha256": "0db993ff0d4655eb0a70239b3dc571bd0f59c0e85dfc955ac29ffbcdcd135fe3",
   "size": 73465,
-  "releasedAt": "2026-11-24T07:42:33.607Z",
+  "releasedAt": "2026-12-12T11:13:53.055Z",
   "files": {
     "styles.css": {
-      "sha256": "dad460a2f789986505e31eb7489c7f01398b7e3e290721bad9734f17a51f101d",
-      "size": 78561
+      "sha256": "7ce68719524bbe1e912e06ca252f4f4eabd42ac0400bb719278fd298f2971df8",
+      "size": 79624
     },
     "app.js": {
-      "sha256": "ee5c7125db51e5b6aa33e7020bb5162bcfad237b7a2ff0403b519bad0a147d7d",
-      "size": 329144
+      "sha256": "baa83f6c64e3308be1d908f5ad823e5a1f1554375b47cc1345697380598ba34a",
+      "size": 329308
     }
   },
   "assets": [

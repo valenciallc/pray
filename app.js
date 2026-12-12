@@ -284,7 +284,7 @@ const AYAT=[
 ];
 
 /* ============================= الحالة ============================= */
-const APP_VERSION=34;
+const APP_VERSION=35;
 const LS_KEY="prayerApp_v3";
 let VOL=0.7,IQAMA_LEAD=7,ADJ_FAJR=0,ADJ_ISHA=0;
 const cfg={sound:true,soundType:"srihi",iqamaSound:"file",iqamaLead:IQAMA_LEAD,dua:true,hadith:true,lead:true};
@@ -965,8 +965,10 @@ let lang=(function(){
   try{const s=localStorage.getItem(LANG_KEY);if(LANGS.indexOf(s)>-1)return s}catch(e){}
   // أول تشغيل بعد التثبيت: الإنجليزية هي الافتراض، وتُحفظ فوراً لتصبح اختياراً ثابتاً
   // لا يتغير مع تحديث المحتوى ولا مع إعادة فتح التطبيق. أي تغيير لاحق يحفظه setLang.
-  try{localStorage.setItem(LANG_KEY,"en")}catch(e){}
-  return "en";
+  // الأجهزة العربية تبدأ بالعربية، وغيرها بالإنجليزية
+  const first=/^ar\b/i.test(navigator.language||"")?"ar":"en";
+  try{localStorage.setItem(LANG_KEY,first)}catch(e){}
+  return first;
 })();
 const T=(k,...a)=>{
   let s=(I18N[lang]&&I18N[lang][k])||(I18N.en&&I18N.en[k])||I18N.ar[k]||k;
@@ -4433,7 +4435,7 @@ function openTzNotice(force){
   const n=$("tzNotice");
   if(n)n.classList.toggle("hidden",!show);
   const txt=$("tzNoticeText");
-  if(txt&&drift)txt.textContent=T("tzNoticeText",fmtOffset(deviceTzOffset()),fmtOffset(LOC.tz));
+  if(txt&&drift)txt.textContent=T("tzNoticeText",fmtOffset(LOC.tz),fmtOffset(deviceTzOffset()));
   const cur=$("tzCurrent");
   if(cur)cur.textContent=fmtOffset(LOC.tz)+" · "+(Intl.DateTimeFormat().resolvedOptions().timeZone||"—");
   if(force&&!drift)toast("✅ "+T("healthTz")+": "+fmtOffset(LOC.tz));

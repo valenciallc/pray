@@ -1063,3 +1063,23 @@ h1,h2,h3,.section h2,.cd-title,.nb-title,.qb-title,.dh-title{
   .tabsbar .tb{font-size:.64rem;min-height:52px;padding:4px 2px}
   .more-menu{left:auto;right:0;min-width:200px}
 }
+
+/* v35: العدّاد أولاً، وتخطيط مناسب للهاتف والكمبيوتر */
+.tab-panel[data-tab="now"].active{display:flex;flex-direction:column}
+.tab-panel[data-tab="now"]>#tzNotice{order:-2}
+.tab-panel[data-tab="now"]>.countdown{order:-1}
+button,a,select{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+@media(pointer:coarse){
+  /* 16px تمنع تكبير الصفحة التلقائي في iPhone عند لمس الحقول */
+  input,select,textarea{font-size:16px!important}
+  select,.btn,.toolbar button{min-height:44px}
+}
+@media(max-width:700px){
+  header h1{font-size:1.05rem}
+  .clockbox .hijri,.clockbox .date{font-size:.75rem}
+}
+@media(min-width:1000px){
+  .tab-panel[data-tab="now"].active{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;align-content:start;align-items:start}
+  .tab-panel[data-tab="now"]>#tzNotice,.tab-panel[data-tab="now"]>.countdown,.tab-panel[data-tab="now"]>.quick-actions{grid-column:1/-1}
+}
